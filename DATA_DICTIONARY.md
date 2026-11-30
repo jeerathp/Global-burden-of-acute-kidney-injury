@@ -57,6 +57,6 @@ Reference inputs are derived from United Nations World Population Prospects 2024
 
 `table1`, `tableS4`, `tableS6`, `tableS7`, `tableS8`, and subgroup estimates: incidence/associated death rates per **million person-years**, case fatality in **percent**. DALY/YLL/YLD entries in the global sensitivity comparisons are in **years**, not millions.
 
-`table2` and `tableS5`: burden means and uncertainty limits in **years**; `table2` also has rates per **100,000 adults**. `tableS9`, `tableS10`, and `figureS3_values`: burden in **years** and relative changes in percent. Display scaling in the optional figure is labeled separately.
+`table2` and `tableS5` report burden means and uncertainty limits in **years**. The `table2` fields `rate_per_million`, `rate_per_million_lower`, and `rate_per_million_upper` give the mean and both 95% uncertainty limits per **million adults aged 18 years or older in 2018** for each burden metric and geography. `projected_burden` carries the full-precision DALY rate as `DALY_per_million_adults`, and `table2_display` rounds the converted estimates and limits to whole numbers. `tableS9`, `tableS10`, and `figureS3_values` report burden in **years** and relative changes in percent. Display scaling in the optional figure is labeled separately.
 
 `I2_total`, `I2_between`, `I2_within`, and `I2`: percentages. `tau2_total`: total fitted random-effect variance on the log/logit scale. Period/endpoint exponentiated coefficients are rate ratios for incidence/mortality and odds ratios for case fatality.

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this submission archive when using the analysis data or R code. See RIGHTS.md for license scopes."
 type: software
 title: "Global burden of acute kidney injury: analysis data and R code"
-version: "1.1.0"
+version: "1.1.1"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23541303"

@@ -55,10 +55,13 @@ summarize_burden <- function(burden) {
 }
 primary_burden <- calculate_burden(primary)
 table2 <- summarize_burden(primary_burden)
-table2$rate_per_100000 <- table2$mean / c(sum(population), population)[match(table2$geography, c("Global", regions))] * 1e5
-table2$rate_lower <- table2$lower / c(sum(population), population)[match(table2$geography, c("Global", regions))] * 1e5
-table2$rate_upper <- table2$upper / c(sum(population), population)[match(table2$geography, c("Global", regions))] * 1e5
-cat("\nTABLE 2: annual associated burden in years; rates per 100,000 adults\n")
+# Use the same 2018 adult denominator for the unrounded mean and UI bounds.
+adults_by_geography <- c(Global = sum(population), population)
+rate_multiplier <- 1e6 / adults_by_geography[table2$geography]
+table2$rate_per_million <- table2$mean * rate_multiplier
+table2$rate_per_million_lower <- table2$lower * rate_multiplier
+table2$rate_per_million_upper <- table2$upper * rate_multiplier
+cat("\nTABLE 2: annual associated burden in years and per million adults\n")
 print(table2, row.names = FALSE)
 
 # Country burden uses the same country models fitted above. All eligible

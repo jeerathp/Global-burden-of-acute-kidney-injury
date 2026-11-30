@@ -26,10 +26,11 @@ summarize_projected_burden <- function(burden, burden_summary) {
   years_per_death <- summarize_columns(yll / deaths, "YLL_per_associated_death")
   years_per_death$mean <- colMeans(yll) / colMeans(deaths)
 
-  # Keep the existing burden summaries and reuse the DALY rate already computed.
+  # Reuse the DALY rates already calculated from the unrounded burden summaries.
   daly <- burden_summary[burden_summary$metric == "DALY", ]
-  daly_rates <- data.frame(geography = daly$geography, metric = "DALY_per_100000_adults",
-    mean = daly$rate_per_100000, lower = daly$rate_lower, upper = daly$rate_upper)
+  daly_rates <- data.frame(geography = daly$geography, metric = "DALY_per_million_adults",
+    mean = daly$rate_per_million, lower = daly$rate_per_million_lower,
+    upper = daly$rate_per_million_upper)
   burden_years <- burden_summary[c("geography", "metric", "mean", "lower", "upper")]
 
   rbind(case_counts, death_counts, burden_years, daly_rates, years_per_death)
@@ -55,7 +56,7 @@ format_projected_burden <- function(results) {
     "Incident AKI cases (millions)" = format_column("incident_aki_cases", 1e6),
     "AKI-associated deaths (millions)" = format_column("aki_associated_deaths", 1e6),
     "DALYs (millions)" = format_column("DALY", 1e6),
-    "DALYs per 100,000 adults" = format_column("DALY_per_100000_adults", digits = 0),
+    "DALYs per million adults" = format_column("DALY_per_million_adults", digits = 0),
     "YLLs (millions)" = format_column("YLL", 1e6),
     "Acute YLDs (thousands)" = format_column("YLD", 1e3),
     "YLLs per AKI-associated death (years)" =

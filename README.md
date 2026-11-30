@@ -35,10 +35,9 @@ The scripts run in order. Results print in the console and remain in the RStudio
 View(rate_table(primary, primary_rates))
 
 # Global and regional DALYs, YLLs, and YLDs
-View(summarize_burden(primary_burden))
+View(table2)
 
 # Table 2 in manuscript format
-source("R/07_projected_burden.R")
 View(table2_display)
 
 # Full-precision Table 2 data
@@ -76,7 +75,7 @@ Run the complete analysis before using these commands. Individual scripts depend
 | [07_projected_burden.R](R/07_projected_burden.R) | Uses the primary simulation draws and burden summaries to report Table 2's global and regional case counts, associated death counts, burden, and implied YLLs per associated death. |
 | [08_mortality_attribution.R](R/08_mortality_attribution.R) | Uses the same primary draws to summarize seven assumed mortality-attribution scenarios in Supplementary Table S11 and plot Supplementary Figure S4. |
 
-Rates are reported per million person-years and case fatality as a percentage. DALYs, YLLs, and YLDs are reported in years; regional and global burden rates are also calculated per 100,000 adults.
+Incidence and associated death rates are reported per million person-years. Case fatality is reported as a percentage. DALY, YLL, and YLD totals are calculated in years. The global and regional DALY rates in the manuscript-format Table 2 use the corresponding 2018 population aged 18 years or older. The rate and both 95% uncertainty limits are expressed per million adults and rounded for display after conversion.
 
 Table 1 reports fitted incidence and AKI-associated death rates. Table 2 reports count and burden means across the simulations. Implied YLLs per death are the ratio of the unrounded mean YLLs to the unrounded mean deaths. The global interval comes from paired within-draw ratios. Regional ratios are fixed, so the manuscript displays only their point estimates.
 
@@ -155,7 +154,7 @@ See [RIGHTS.md](RIGHTS.md) for file-specific coverage and exceptions. Material p
 
 ## Citation
 
-This Round 2 package is version 1.1.0. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.23541303) links all versions and opens the latest release. See [CITATION.cff](CITATION.cff) for citation metadata.
+This package is version 1.1.1. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.23541303) links the archived versions. See [CITATION.cff](CITATION.cff) for citation metadata.
 
 **Previous release**
 
